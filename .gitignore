@@ -1,0 +1,8 @@
+target/
+.env
+REVIEW.md
+.idea/
+.vscode/
+*.iml
+.DS_Store
+node_modules/

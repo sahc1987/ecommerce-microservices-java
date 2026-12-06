@@ -37,10 +37,7 @@ Monorepo, Maven multi-module. GitHub: `sahc1987/ecommerce-microservices-java`.
 ```
 ecommerce-microservices-java/
 ├── pom.xml                      # parent POM, dependency management
-├── common/
-│   ├── common-events/           # Kafka event/command records (shared contracts)
-│   ├── common-web/              # error response shape, exception handlers, pagination
-│   └── common-security/         # JWT header parsing, role checks
+├── common/                      # one shared module: web (errors, pagination), events (Kafka contracts), security (header parsing)
 ├── gateway/
 ├── services/
 │   ├── user-service/

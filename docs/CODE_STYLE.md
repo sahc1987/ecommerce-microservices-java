@@ -62,7 +62,7 @@ Rules: controllers and Kafka listeners are thin adapters that call application s
 
 ## Error handling pattern
 
-- RFC 9457 `ProblemDetail` for every error, via one `@RestControllerAdvice` in `common-web`.
+- RFC 9457 `ProblemDetail` for every error, via one `@RestControllerAdvice` in `common` (`common.web` package).
 - Extra properties: `code` (stable, e.g. `INSUFFICIENT_STOCK`), `traceId`, `errors` (field validation list).
 - Mapping: validation → 400, auth → 401, forbidden → 403, not found or not owned → 404, conflict/optimistic lock/duplicate idempotency key → 409, business rule → 422, rate limit → 429, downstream circuit open → 503, unknown → 500 (generic message, details only in logs).
 - Domain exceptions extend a base `DomainException` with a `code`; no checked exceptions in application code.

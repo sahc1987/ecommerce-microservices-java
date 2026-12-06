@@ -4,19 +4,18 @@
 
 No business logic. Everything later services need.
 
-- [ ] Maven wrapper + parent `pom.xml` (Java 21, Spring Boot 3.4 BOM, Spotless, Checkstyle, Error Prone, JaCoCo 80% gate on `domain` + `application`)
-- [ ] `common/common-web`: ProblemDetail `@RestControllerAdvice`, `DomainException` with `code`, pagination response record
-- [ ] `common/common-security`: read `X-User-Id` / `X-User-Roles` into a `CurrentUser`, method-security helpers
-- [ ] `common/common-events`: empty module + JSON schema snapshot test harness
-- [ ] `infra/docker-compose.yml`: Postgres 16 (init script creates one schema + user per service), Kafka KRaft, Redis 7, Mailpit, Zipkin, Prometheus, Grafana
-- [ ] `Makefile` with the commands in AGENTS.md (targets for not-yet-built parts print "not available yet")
-- [ ] `.env.example`, `.gitignore` (incl. `.env`, `REVIEW.md`)
-- [ ] GitHub Actions PR workflow: lint, `./mvnw verify`, Dependency-Check, Dependabot config
-- [ ] PR template with the self-review checklist
-- [ ] Root README: purpose, architecture diagram, progress table
-- [ ] Manual on GitHub (Saúl): protect `main`, require CI green, squash merge only
+- [x] Parent `pom.xml` (Java 21, Spring Boot 3.4 BOM, Spotless google-java-format, Error Prone, JaCoCo 80% gate on `domain` + `application`)
+- [x] `common` module: ProblemDetail `ApiExceptionHandler` + `DomainException` with stable `code`, with tests
+- [x] `infra/docker-compose.yml`: Postgres 16 (schema + login per service), Kafka KRaft, Redis 7, Mailpit, Zipkin, Prometheus, Grafana
+- [x] `Makefile`, `.env.example`, `.gitignore`
+- [x] GitHub Actions: CI (`mvn verify` + Conventional Commit PR title), weekly OWASP Dependency-Check, Dependabot
+- [x] PR template with the self-review checklist
+- [x] Root README: purpose, architecture diagram, progress table
+- [ ] Manual on GitHub (Saúl): protect `main`, require CI green, squash merge only, add `NVD_API_KEY` secret
 
-Done when: `make up` starts the infra, `make lint` and `make test` pass on the empty build, CI green on the PR.
+Deferred until first use (ponytail): pagination record, security header helpers, events contracts + schema snapshot harness, Maven wrapper (CI and Makefile use `mvn`), Checkstyle (Spotless + Error Prone cover formatting and bug patterns; add if style drift shows up).
+
+Done when: `make up` starts the infra, `make lint` and `make test` pass, CI green on the PR.
 
 ## Milestone 1: User Service (PR #3, `feat/user-service`)
 
