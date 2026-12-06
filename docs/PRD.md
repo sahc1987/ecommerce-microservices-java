@@ -65,7 +65,7 @@ Minimal web frontend (English): catalog, search, cart, checkout, order history, 
 ## Constraints
 
 - Platforms: backend services + minimal web frontend.
-- Stack: Java 21, Spring Boot 3, Kafka, Redis, PostgreSQL, Docker, AWS (us-east-2).
+- Stack: Java 21, Spring Boot 4.1, Kafka, Redis, PostgreSQL, Docker, AWS (us-east-2).
 - Deadline: v1 deployed by early April 2027 (16 weeks from Dec 2026).
 - Budget: under $30/month AWS for the live demo.
 - Language: English only.

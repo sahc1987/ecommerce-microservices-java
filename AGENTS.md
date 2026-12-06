@@ -4,7 +4,7 @@ Status: Complete
 
 ## Project summary
 
-Marketplace e-commerce backend (Customer, Seller, Admin) built as 7 Java 21 / Spring Boot 3.4 microservices behind Spring Cloud Gateway, with Kafka, Redis and PostgreSQL, plus a minimal React frontend.
+Marketplace e-commerce backend (Customer, Seller, Admin) built as 7 Java 21 / Spring Boot 4.1 microservices behind Spring Cloud Gateway, with Kafka, Redis and PostgreSQL, plus a minimal React frontend.
 The core of the project is an orchestrated checkout saga (order → inventory → payment) with outbox, idempotent consumers, DLTs and Resilience4j.
 Portfolio project: v1 is done when the saga survives failures with zero oversold stock under load, deployed on one EC2 in us-east-2.
 

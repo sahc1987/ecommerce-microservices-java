@@ -13,7 +13,7 @@ Status: Complete
 | Layer | Choice |
 |---|---|
 | Language / runtime | Java 21 (virtual threads enabled) |
-| Framework | Spring Boot 3.4, Spring Web, Spring Data JPA, Spring Security, Spring Kafka |
+| Framework | Spring Boot 4.1, Spring Web, Spring Data JPA, Spring Security, Spring Kafka |
 | Build | Maven multi-module |
 | Gateway | Spring Cloud Gateway |
 | Messaging | Apache Kafka (single node, KRaft mode) |

@@ -4,7 +4,7 @@
 
 No business logic. Everything later services need.
 
-- [x] Parent `pom.xml` (Java 21, Spring Boot 3.4 BOM, Spotless google-java-format, Error Prone, JaCoCo 80% gate on `domain` + `application`)
+- [x] Parent `pom.xml` (Java 21, Spring Boot 4.1 BOM, Spotless google-java-format, Error Prone, JaCoCo 80% gate on `domain` + `application`)
 - [x] `common` module: ProblemDetail `ApiExceptionHandler` + `DomainException` with stable `code`, with tests
 - [x] `infra/docker-compose.yml`: Postgres 16 (schema + login per service), Kafka KRaft, Redis 7, Mailpit, Zipkin, Prometheus, Grafana
 - [x] `Makefile`, `.env.example`, `.gitignore`
