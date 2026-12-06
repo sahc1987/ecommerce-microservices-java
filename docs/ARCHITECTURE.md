@@ -13,7 +13,7 @@ Status: Complete
 | Layer | Choice |
 |---|---|
 | Language / runtime | Java 21 (virtual threads enabled) |
-| Framework | Spring Boot 3.4, Spring Web, Spring Data JPA, Spring Security, Spring Kafka |
+| Framework | Spring Boot 4.1, Spring Web, Spring Data JPA, Spring Security, Spring Kafka |
 | Build | Maven multi-module |
 | Gateway | Spring Cloud Gateway |
 | Messaging | Apache Kafka (single node, KRaft mode) |
@@ -37,10 +37,7 @@ Monorepo, Maven multi-module. GitHub: `sahc1987/ecommerce-microservices-java`.
 ```
 ecommerce-microservices-java/
 ├── pom.xml                      # parent POM, dependency management
-├── common/
-│   ├── common-events/           # Kafka event/command records (shared contracts)
-│   ├── common-web/              # error response shape, exception handlers, pagination
-│   └── common-security/         # JWT header parsing, role checks
+├── common/                      # one shared module: web (errors, pagination), events (Kafka contracts), security (header parsing)
 ├── gateway/
 ├── services/
 │   ├── user-service/

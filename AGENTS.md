@@ -4,7 +4,7 @@ Status: Complete
 
 ## Project summary
 
-Marketplace e-commerce backend (Customer, Seller, Admin) built as 7 Java 21 / Spring Boot 3.4 microservices behind Spring Cloud Gateway, with Kafka, Redis and PostgreSQL, plus a minimal React frontend.
+Marketplace e-commerce backend (Customer, Seller, Admin) built as 7 Java 21 / Spring Boot 4.1 microservices behind Spring Cloud Gateway, with Kafka, Redis and PostgreSQL, plus a minimal React frontend.
 The core of the project is an orchestrated checkout saga (order → inventory → payment) with outbox, idempotent consumers, DLTs and Resilience4j.
 Portfolio project: v1 is done when the saga survives failures with zero oversold stock under load, deployed on one EC2 in us-east-2.
 
@@ -14,16 +14,16 @@ All commands go through the root `Makefile`.
 
 | Command | Does |
 |---|---|
-| `make install` | `./mvnw -q install -DskipTests` + `npm ci` in `frontend/` |
+| `make install` | `mvn -q install -DskipTests` (+ `npm ci` once `frontend/` exists) |
 | `make up` | Full dev stack via `docker compose -f infra/docker-compose.yml up -d` (Postgres, Kafka, Redis, Mailpit, Zipkin, Prometheus, Grafana, all services) |
 | `make down` | Stop the dev stack |
 | `make dev-<service>` | Run one service locally with the `dev` profile against the compose infra |
 | `make frontend` | `npm run dev` in `frontend/` |
-| `make build` | `./mvnw verify -DskipTests` + frontend build + Docker images |
-| `make test` | Unit + integration + contract tests (`./mvnw verify`) + `npm test` |
-| `make test-<service>` | `./mvnw verify -pl services/<service> -am` |
-| `make lint` | `spotless:check`, Checkstyle, Error Prone, ESLint, Prettier check |
-| `make format` | `spotless:apply` + Prettier write |
+| `make build` | `mvn verify -DskipTests` (+ frontend build and Docker images later) |
+| `make test` | Format check, unit + integration tests, coverage gate (`mvn verify`) |
+| `make test-<service>` | `mvn verify -pl services/<service> -am` |
+| `make lint` | `spotless:check` + compile with Error Prone (ESLint/Prettier once frontend exists) |
+| `make format` | `spotless:apply` |
 | `make api-test` | REST Assured suite against the running stack |
 | `make e2e` | Playwright against the running stack |
 | `make load` | k6 oversell/load test |
@@ -34,7 +34,7 @@ All commands go through the root `Makefile`.
 
 ```
 pom.xml                 parent POM
-common/                 common-events (Kafka contracts), common-web (ProblemDetail, pagination), common-security
+common/                 shared code: ProblemDetail error handler (events, pagination, security helpers added when first needed)
 gateway/                Spring Cloud Gateway: JWT validation, rate limits, routing
 services/               user, product, inventory, cart, order (saga orchestrator), payment, notification
 frontend/               React 18 + TS + Vite + Tailwind + shadcn/ui
@@ -108,7 +108,7 @@ Saúl reviews all AI-written code; nothing is pushed that he hasn't understood.
 
 **Don't**
 - Don't edit an applied Flyway migration; add a new `V{n}` file.
-- Don't change `common-events` contracts without updating schema snapshots and every consumer in the same PR.
+- Don't change `common.events` contracts without updating schema snapshots and every consumer in the same PR.
 - Don't touch `infra/aws/`, deploy workflows or prod secrets without asking first.
 - Don't touch production data without asking.
 - Don't add a dependency without a reason stated in the PR.

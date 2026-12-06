@@ -8,7 +8,7 @@ Status: Complete
 |---|---|---|
 | Unit | Domain and application classes in isolation | No. Mocks/fakes only (Mockito, in-memory fakes) |
 | Integration | One service with its real Postgres, Kafka, Redis | Yes, via Testcontainers (throwaway, per test class, reused across a module run) |
-| Contract | Shape of Kafka events/commands and inter-service REST DTOs | No; JSON schema snapshots of `common-events` records |
+| Contract | Shape of Kafka events/commands and inter-service REST DTOs | No; JSON schema snapshots of `common.events` records |
 | API (black-box) | All services through the gateway on the full Docker Compose stack | Yes |
 | E2E | Browser flows on the full stack | Yes |
 | Resilience / chaos | Saga behavior when services fail mid-flow | Yes (Testcontainers stop/pause) |
@@ -21,7 +21,7 @@ Status: Complete
 |---|---|
 | Unit | JUnit 5, AssertJ, Mockito |
 | Integration | Spring Boot Test, Testcontainers (PostgreSQL 16, Kafka KRaft, Redis 7), Awaitility for async assertions, WireMock for Stripe API |
-| Contract | JSON schema generated from records + snapshot comparison test in `common-events` |
+| Contract | JSON schema generated from records + snapshot comparison test in `common` |
 | API | REST Assured |
 | E2E | Playwright (TypeScript) + @axe-core/playwright |
 | Chaos | Testcontainers + Awaitility inside order-service integration suite |
@@ -74,7 +74,7 @@ Key E2E flows (Playwright):
 | Every PR | Spotless check, Checkstyle, Error Prone, ESLint/Prettier, unit, integration (Testcontainers), contract, JaCoCo gate, frontend Vitest, OWASP Dependency-Check, Docker build + Trivy |
 | Merge to `main` | All of the above + full compose stack in CI: REST Assured suite + Playwright E2E; then build/push images to GHCR and deploy to EC2 |
 | Nightly (scheduled, 02:00 ET) and before a release tag | k6 oversell/load test + chaos suite against the compose stack |
-| Locally | `./mvnw verify` (unit + integration), `npm test` in frontend, `make e2e` for the full stack |
+| Locally | `mvn verify` (unit + integration), `npm test` in frontend, `make e2e` for the full stack |
 
 Target PR pipeline time: under 10 minutes (Maven build cache, Testcontainers reuse, modules in parallel via matrix).
 
